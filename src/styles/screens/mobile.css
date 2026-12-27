@@ -1,0 +1,497 @@
+/* Sherwo Clicker — extracted from the original inline <style>. */
+
+        /* Том 2: кнопка эволюции на телефоне */
+        .mobile-evo-btn {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            z-index: 15;
+            padding: 8px 12px;
+            font-size: 1rem;
+        }
+        .mobile-dim2-btn {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 15;
+            padding: 8px 12px;
+            font-size: 1rem;
+            background: #1d2d4a;
+            border-color: #55ffff;
+            color: #55ffff;
+        }
+        @media (max-width: 955px) {
+            .mobile-evo-btn { display: block !important; }
+            .mobile-dim2-btn { display: block !important; }
+        }
+		
+        /* Том 10: мобильная панель навигации */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            /* Том 2: Liquid Glass — только для мобильной панели */
+            background: rgba(26, 28, 30, 0.55);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            backdrop-filter: blur(18px) saturate(160%);
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            z-index: 1000;
+            justify-content: space-around;
+            align-items: center;
+            overflow: hidden;
+        }
+        /* Том 2: «жидкая» кромка сверху панели */
+        .mobile-nav::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg,
+                rgba(255,255,255,0) 0%,
+                rgba(255,255,255,0.25) 50%,
+                rgba(255,255,255,0) 100%);
+            pointer-events: none;
+        }
+
+        .mobile-nav-btn {
+            flex: 1;
+            height: 100%;
+            background: transparent;
+            border: none;
+            color: #888;
+            font-size: 1.6rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            -webkit-tap-highlight-color: transparent;
+            /* Том 2: плавный «жидкий» отклик */
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.15s ease;
+        }
+        .mobile-nav-btn:active {
+            transform: scale(0.88);
+            color: #fff;
+        }
+        /* Том 2: «капля» под активной кнопкой */
+        .mobile-nav-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 18px;
+            height: 3px;
+            border-radius: 3px;
+            background: linear-gradient(90deg, #55ff55, #aaffaa);
+            box-shadow: 0 0 8px rgba(85, 255, 85, 0.7);
+            animation: navDrop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes navDrop {
+            0% { transform: translateX(-50%) scaleX(0.2); opacity: 0; }
+            100% { transform: translateX(-50%) scaleX(1); opacity: 1; }
+        }
+        .mobile-nav-btn.active {
+            color: #55ff55;
+        }
+        .mobile-nav-btn:hover { color: #fff; }
+        .mobile-nav-btn.active {
+            color: #55ff55;
+            background: transparent; /* Убираем старый фон, он теперь у подложки */
+        }
+        .mobile-nav-btn.active::before {
+            display: none; /* Убираем старую полоску */
+        }
+        .mobile-nav-btn img {
+            width: 32px; height: 32px;
+            object-fit: contain;
+            image-rendering: pixelated;
+        }
+        .mobile-nav-avatar {
+            width: 32px; height: 32px;
+            border: 2px solid #000;
+            border-radius: 50%;
+            object-fit: cover;
+            image-rendering: pixelated;
+            display: none;
+        }
+        .mobile-nav-btn.has-avatar .mobile-nav-avatar { display: block; }
+        .mobile-nav-btn.has-avatar .mobile-nav-icon { display: none; }
+        .mobile-nav-icon { font-size: 1.5rem; }
+
+        /* Хаб-меню (внутри модалки) */
+        .mobile-hub {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        .mobile-hub-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            background: rgba(60, 63, 69, 0.45);
+            -webkit-backdrop-filter: blur(12px) saturate(150%);
+            backdrop-filter: blur(12px) saturate(150%);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 14px;
+            color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-shadow: 1px 1px 0 #000;
+            text-align: left;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+        }
+        .mobile-hub-btn:hover { background: rgba(74, 77, 84, 0.55); }
+        .mobile-hub-btn .hub-icon { font-size: 1.5rem; }
+        .mobile-hub-btn.locked { background: #222426; color: #555; cursor: not-allowed; }
+
+        /* ============================================
+           ТОМ 10: АДАПТИВ ПОД ТЕЛЕФОНЫ (портрет)
+           ============================================ */
+        @media (max-width: 955px) {
+			/* Панель снизу */
+			.mobile-nav { display: flex; }
+			body { 
+                padding-bottom: 64px; 
+                padding-top: 0 !important;
+            }
+
+            /* Том 2 fix: модалки нормально скроллятся пальцем */
+            .window-box {
+                -webkit-overflow-scrolling: touch !important;
+                touch-action: pan-y !important;
+                overscroll-behavior: contain;
+                overflow-y: auto !important;
+            }
+            .window-box > * {
+                touch-action: pan-y;
+            }
+            .modal-overlay {
+                touch-action: pan-y;
+                overflow: hidden;
+            }
+
+            /* Том 4: скрываем крестики у хабов на телефоне */
+            #closeShopHubBtn,
+            #closeMinigamesHubBtn,
+            #closeSettingsHubBtn { display: none !important; }
+            /* Том 4: скрываем крестик профиля на телефоне */
+            #closeProfileBtn { display: none !important; }
+
+            /* Скрываем старые кнопки по углам */
+            .top-left-btn,
+            .admin-btn,
+            .bottom-left-btn,
+            .right-buttons,
+            .credits-btn,
+            .casino-btn,
+            .top-right-buttons,
+            #openAbyssBtn { display: none !important; }
+            
+            /* Контейнер с индикаторами на телефоне */
+            .desktop-only-block {
+                display: block !important; /* Отключаем flex, чтобы позиционировать по отдельности */
+                position: static !important;
+            }
+            
+            /* Индикатор сохранения — слева (сдвинут вправо) */
+            #saveIndicatorWrapper {
+                display: block !important;
+                position: fixed !important;
+                top: 68px !important; 
+                left: 29px !important; /* 12 + 17 */
+                right: auto !important; 
+                z-index: 6 !important;
+            }
+            
+            /* Индикатор синхронизации — справа (сдвинут влево) */
+            #syncIndicatorWrapper {
+                display: block !important;
+                position: fixed !important;
+                top: 68px !important; 
+                right: 29px !important; /* 12 + 17 */
+                left: auto !important; 
+                z-index: 6 !important;
+            }
+            
+            /* Скрываем кнопку заданий на телефоне (она в магазине) */
+            #openQuestsBtn { display: none !important; }
+
+            /* Центральный блок */
+            .game-box {
+                padding: 15px 10px; /* Уменьшили внутренние отступы */
+                width: 88%;         /* Сузили до 88% (было 95%) */
+                max-width: 88%;
+                border-radius: 18px; /* Сделали углы чуть аккуратнее */
+                /* margin-top убран отсюда — он задаётся в отдельном блоке ниже */
+            }
+            .score-box { font-size: 1.2rem; }
+            .mushroom-box { font-size: 0.85rem; }
+            .cps-box, .cpc-box { font-size: 0.75rem; margin-bottom: 10px; }
+            .boost-box { font-size: 0.85rem; }
+
+            /* Кнопка клика */
+            .clicker-area {
+                width: 150px;
+                height: 150px;
+                margin-bottom: 15px;
+            }
+
+            /* Тумблеры */
+            .autoclick-toggle-box {
+                margin-top: 12px;
+                padding: 8px 14px;
+                gap: 10px;
+            }
+            .autoclick-label { font-size: 0.7rem; }
+            .autoclick-switch { width: 50px; height: 24px; }
+            .autoclick-knob { width: 18px; height: 18px; }
+            .autoclick-toggle-box.active .autoclick-knob { left: 26px; }
+
+            /* Том 2 fix: Плашки в один столбик между кнопками */
+            .stats-top {
+                top: 10px;
+                right: auto;
+                left: 50%;
+                transform: translateX(-50%);
+                width: calc(100% - 130px); /* Место под кнопки слева/справа */
+                max-width: none;
+                display: flex;
+                flex-direction: column; /* Столбиком */
+                gap: 4px;
+                align-items: stretch;
+                z-index: 5;
+            }
+            
+            /* Все плашки на телефоне */
+            .stats-top .stat-badge {
+                width: 100%;
+                padding: 6px 10px;
+                font-size: 0.7rem;
+                border-radius: 10px;
+                box-sizing: border-box;
+            }
+            
+            /* Верхняя строка внутри плашки (УРОВЕНЬ / XP) */
+            .stats-top .stat-badge > div:first-child {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 4px;
+            }
+            
+            .stats-top .stat-badge span {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            /* Кнопки Эволюции и 2D — в верхних углах */
+            .mobile-evo-btn {
+                top: 10px;
+                left: 10px;
+                padding: 6px 10px;
+                font-size: 0.9rem;
+                display: flex !important;
+                z-index: 6;
+            }
+            .mobile-dim2-btn {
+                top: 10px;
+                right: 10px;
+                padding: 6px 10px;
+                font-size: 0.9rem;
+                display: flex !important;
+                z-index: 6;
+            }
+            
+            /* Центральный блок сдвигаем вниз под плашки */
+            .game-box {
+                margin-top: 175px; /* Чуть больше, т.к. плашки теперь столбиком */
+                margin-bottom: auto;
+                flex-shrink: 0;
+            }
+
+            /* Модалки на телефоне */
+            .window-box {
+                width: 85% !important;       /* Значительно уже */
+                max-width: 85% !important;
+                padding: 10px 10px !important; /* Очень маленькие отступы */
+                max-height: 90vh !important;   /* Побольше высоты */
+                margin: 0 auto;
+                border-radius: 16px !important; /* Меньше скругление */
+                outline: 2px solid rgba(0, 0, 0, 0.6) !important; /* Тоньше рамка */
+            }
+            
+            /* Делаем кнопки в мобильных хабах (Магазин, Мини-игры и т.д.) компактнее */
+            .mobile-hub-btn {
+                padding: 10px 12px !important; 
+                font-size: 0.85rem !important;
+            }
+
+            .mobile-hub-btn .hub-icon {
+                font-size: 1.2rem !important; /* Иконки чуть меньше */
+                margin-right: 5px;
+            }
+
+            /* Уменьшаем заголовки внутри модалок */
+            .shop-title {
+                font-size: 1rem !important;
+                margin-bottom: 10px !important;
+            }
+
+            .shop-title { font-size: 1rem; }
+
+            /* Магазин — карточки вертикально */
+            .cards-list {
+                flex-direction: column;
+                overflow-x: hidden;
+                overflow-y: auto;
+                max-height: 60vh;
+                gap: 12px;
+                padding: 10px 0;
+            }
+            .card {
+                width: 100%;
+                flex-direction: row;
+                align-items: center;
+            }
+            .card-top {
+                width: 100px;
+                flex-shrink: 0;
+                border-bottom: none;
+                border-right: 3px solid #000;
+                padding: 8px;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .card-title { font-size: 0.65rem; }
+            .card-body {
+                flex-grow: 1;
+                padding: 10px;
+                flex-direction: row;
+                gap: 10px;
+                justify-content: center;
+            }
+            .card-icon { width: 36px; height: 36px; }
+            .card-count { font-size: 0.7rem; }
+            .card-bottom, .card-max-bottom {
+                padding: 8px 12px;
+                font-size: 0.7rem;
+                border-top: none;
+                border-left: 3px solid #000;
+                display: flex;
+                align-items: center;
+            }
+            .card-price, .card-max-text { font-size: 0.7rem; }
+
+            /* Кнопки в модалках */
+            .menu-btn { font-size: 0.8rem; padding: 10px 18px; }
+            .settings-btn, .custom-modal-btn { font-size: 0.75rem; padding: 8px 14px; }
+            .prestige-btn-big { font-size: 0.85rem; padding: 12px 25px; }
+            .mine-btn-big, .casino-spin-btn { font-size: 0.85rem; padding: 10px 25px; }
+
+            /* Настройки */
+            .settings-row {
+                flex-direction: column;
+                align-items: flex-start !important;
+                gap: 6px;
+                padding: 8px 0;
+            }
+            .settings-row input[type="range"] { width: 100%; }
+            .settings-row input[type="text"],
+            .settings-row input[type="email"],
+            .settings-row input[type="password"] { width: 100% !important; }
+
+            /* Профиль */
+            .profile-avatar-box { width: 80px; height: 80px; }
+            .profile-stat-row { font-size: 0.75rem; }
+
+            /* Дерево навыков — вертикально */
+            .skill-tree { flex-direction: column; align-items: center; }
+            .skill-node { width: 90%; }
+
+            /* Дерево улучшений — меньше */
+            .tree-container { height: 350px; }
+
+            /* Квесты */
+            .quest-item { flex-direction: column; gap: 10px; align-items: stretch; }
+            .quest-item > div:last-child { justify-content: center; }
+            .q-btn, .q-btn-star { font-size: 0.7rem; padding: 8px 14px; }
+
+            /* Кости — 3 в ряд */
+            .casino-choice-btn { font-size: 0.75rem; padding: 10px 16px; }
+            .casino-display { font-size: 2.2rem; }
+            .casino-tab { font-size: 0.65rem; padding: 6px 10px; }
+
+            /* Фокусы */
+            .focus-area { height: 250px; }
+            .focus-player { width: 45px; height: 45px; }
+
+            /* Шахта/Ловля */
+            .mine-area, .catch-area { height: 300px; }
+
+            /* Достижения */
+            .achievement-item { padding: 8px; gap: 10px; }
+            .ach-icon { font-size: 1.5rem; }
+            .ach-name { font-size: 0.75rem; }
+            .ach-desc { font-size: 0.6rem; }
+
+            /* Том 5: уведомления — уже адаптированы через .notif-stack */
+
+            /* Плашка разработчика */
+            .dev-badge {
+                font-size: 0.65rem;
+                padding: 6px 12px;
+                max-width: 90%;
+            }
+        }
+
+        /* Скрываем панель и подсказку, если экран маленький по высоте */
+        @media (max-width: 955px) and (max-height: 600px) {
+            .clicker-area { width: 110px; height: 110px; }
+            .game-box { padding: 15px 10px; }
+            .score-box { font-size: 1rem; }
+        }
+
+        /* Оверлей «поверни телефон» для ландшафта */
+        .rotate-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: #1a1c1e;
+            z-index: 99999;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+            color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        .rotate-overlay .rotate-icon {
+            font-size: 4rem;
+            animation: rotatePhone 2s infinite ease-in-out;
+        }
+        @keyframes rotatePhone {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(90deg); }
+        }
+        .rotate-overlay .rotate-text {
+            color: #ffff55;
+            font-size: 1rem;
+            text-shadow: 2px 2px 0 #000;
+        }
+        .rotate-overlay .rotate-sub {
+            color: #aaa;
+            font-size: 0.75rem;
+        }

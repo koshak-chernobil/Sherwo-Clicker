@@ -1,7 +1,7 @@
 {
     "name": "Шерво Кликер",
     "short_name": "Шерво",
-    "description": "Кликер с грибами, казино и Sherwo",
+    "description": "Кликер с грибами, казино, мини-играми и ежедневными наградами",
     "start_url": "./index.html",
     "display": "fullscreen",
     "background_color": "#1a1c1e",
@@ -9,12 +9,12 @@
     "orientation": "portrait",
     "icons": [
         {
-            "src": "iconsc.png",
+            "src": "assets/images/iconsc.png",
             "sizes": "192x192",
             "type": "image/png"
         },
         {
-            "src": "iconsc.png",
+            "src": "assets/images/iconsc.png",
             "sizes": "512x512",
             "type": "image/png"
         }

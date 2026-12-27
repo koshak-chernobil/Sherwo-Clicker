@@ -1,0 +1,143 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "admins": {
+      "$uid": {
+        ".read": false,
+        ".write": false
+      }
+    },
+
+    "users": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).exists())",
+        ".write": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).exists())",
+
+        "badges": {
+          ".validate": "auth != null && root.child('admins').child(auth.uid).exists()"
+        },
+        "selected_badge": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 20"
+        },
+        "avatar": {
+          ".validate": "newData.val() === null || (newData.isString() && newData.val().length <= 600000)"
+        },
+        "nickname": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().length <= 254"
+        },
+        "active_mode": {
+          ".validate": "newData.val() === 'normal' || newData.val() === 'hardcore' || newData.val() === 'developer'"
+        },
+        "gameId": {
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9]{9}$/)"
+        },
+        "createdAt": {
+          ".validate": "newData.val() === null || newData.isNumber()"
+        },
+        "lastSave": {
+          ".validate": "newData.isNumber() || newData.val() === null"
+        },
+        "_adminEditStamp": {
+          ".validate": "newData.val() === null || newData.isNumber()"
+        },
+        "_freezeUntil": {
+          ".validate": "newData.val() === null || newData.isNumber()"
+        },
+        "$saveKey": {
+          ".validate": "$saveKey.matches(/^save_(normal|hardcore|developer)$/) === false || newData.val() === null || newData.hasChildren()"
+        }
+      }
+    },
+
+    "social": {
+      "profiles": {
+        ".read": "auth != null",
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          "nickname": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+          },
+          "avatar": {
+            ".validate": "newData.val() === null || (newData.isString() && newData.val().length <= 600000)"
+          },
+          "level": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "prestige": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "evolution": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 6"
+          },
+          "lastOnline": {
+            ".validate": "newData.val() === null || newData.isNumber()"
+          },
+          "status": {
+            ".validate": "newData.isString() && newData.val().length <= 20"
+          },
+          "gameId": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9]{9}$/)"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+
+      "gameIds": {
+        ".read": "auth != null",
+        "$id": {
+          ".write": "auth != null && !data.exists() && newData.val() === auth.uid",
+          ".validate": "$id.matches(/^[0-9]{9}$/) && newData.isString()"
+        }
+      },
+
+      "friends": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+
+          "list": {
+            "$friendUid": {
+              ".write": "auth != null && (auth.uid === $uid || root.child('social/friends').child($uid).child('requests').child('outgoing').child(auth.uid).exists() || root.child('social/friends').child($friendUid).child('list').child($uid).exists())",
+              ".validate": "newData.val() === null || newData.isNumber()"
+            }
+          },
+
+          "requests": {
+            "outgoing": {
+              "$toUid": {
+                ".write": "auth != null && (auth.uid === $uid || auth.uid === $toUid)",
+                ".validate": "newData.val() === null || newData.isNumber()"
+              }
+            },
+            "incoming": {
+              "$fromUid": {
+                ".write": "auth != null && (auth.uid === $fromUid || auth.uid === $uid)",
+                ".validate": "newData.val() === null || newData.isNumber()"
+              }
+            }
+          },
+
+          "dailyGift": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.hasChildren(['date', 'cha', 'mush']) && newData.child('cha').isNumber() && newData.child('mush').isNumber()"
+          },
+
+          "giftsIn": {
+            ".read": "auth != null && auth.uid === $uid",
+            "$giftId": {
+              ".write": "auth != null && ((newData.child('from').val() === auth.uid && root.child('social/friends').child(auth.uid).child('list').child($uid).exists()) || (auth.uid === $uid && newData.child('claimed').val() === true))",
+              ".validate": "(!data.exists() || newData.child('from').val() === data.child('from').val()) && newData.hasChildren(['from', 'type', 'amount', 'timestamp']) && newData.child('amount').isNumber() && newData.child('amount').val() >= 100 && newData.child('amount').val() <= 1000000 && (newData.child('type').val() === 'cha' || newData.child('type').val() === 'mush') && newData.child('from').val() !== $uid"
+            }
+          }
+        }
+      }
+    }
+  }
+}

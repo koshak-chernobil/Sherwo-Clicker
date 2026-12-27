@@ -1,0 +1,107 @@
+/* Sherwo Clicker — ежедневная награда (финальное обновление). */
+
+        .daily-reward-btn {
+            background: #3a2c10;
+            border-color: #ffaa00;
+            color: #ffaa00;
+            position: relative;
+        }
+        /* Перебиваем .top-right-buttons .menu-btn { position: static }, иначе
+           красная точка позиционируется относительно контейнера, а не кнопки. */
+        .top-right-buttons .daily-reward-btn {
+            position: relative;
+        }
+        .daily-reward-btn.daily-ready {
+            box-shadow: 0 0 12px rgba(255, 170, 0, 0.65);
+            animation: dailyRewardPulse 1.8s ease-in-out infinite;
+        }
+        .daily-reward-btn .badge {
+            position: absolute;
+            top: -7px;
+            right: -7px;
+            background: #ff5555;
+            border: 2px solid #000;
+            color: #fff;
+            font-size: 0.6rem;
+            padding: 1px 6px;
+            border-radius: 50%;
+        }
+
+        .daily-reward-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin-top: 16px;
+        }
+        .daily-reward-card {
+            background: #1a1c1e;
+            border: 2px solid #4e5058;
+            border-radius: 8px;
+            padding: 8px 4px;
+            text-align: center;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 4px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .daily-reward-card.current {
+            border-color: #ffaa00;
+            background: #3a2c10;
+            box-shadow: 0 0 12px rgba(255, 170, 0, 0.45);
+            transform: translateY(-3px);
+        }
+        .daily-reward-card.claimed {
+            border-color: #2c5c2c;
+            background: #16211a;
+            opacity: 0.75;
+        }
+        .daily-reward-card.milestone {
+            border-color: #ffd700;
+            box-shadow: inset 0 0 18px rgba(255, 215, 0, 0.25);
+        }
+        .daily-reward-card.milestone .daily-reward-day { color: #ffd700; }
+        .daily-reward-card.milestone.current {
+            background: #4a3a08;
+            box-shadow: 0 0 16px rgba(255, 215, 0, 0.7);
+        }
+        .daily-reward-day {
+            font-size: 0.62rem;
+            color: #aaa;
+            letter-spacing: 0.5px;
+        }
+        .daily-reward-card.current .daily-reward-day { color: #ffaa00; }
+        .daily-reward-icon { font-size: 1.5rem; line-height: 1.2; }
+        .daily-reward-list {
+            font-size: 0.6rem;
+            color: #ddd;
+            line-height: 1.5;
+            white-space: nowrap;
+        }
+        .daily-reward-status {
+            font-size: 0.6rem;
+            color: #55ff55;
+            font-weight: bold;
+            margin-top: auto;
+        }
+        .daily-reward-card.current .daily-reward-status { color: #ffaa00; }
+
+        @keyframes dailyRewardPulse {
+            0%, 100% { box-shadow: 0 0 8px rgba(255, 170, 0, 0.45); }
+            50% { box-shadow: 0 0 18px rgba(255, 170, 0, 0.9); }
+        }
+
+        @media (max-width: 955px) {
+            .daily-reward-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .daily-reward-card { min-height: 132px; }
+        }
+        @media (max-width: 560px) {
+            .daily-reward-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .daily-reward-list { font-size: 0.68rem; }
+        }

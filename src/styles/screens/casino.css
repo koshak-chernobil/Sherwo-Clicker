@@ -1,0 +1,261 @@
+/* Sherwo Clicker — extracted from the original inline <style>. */
+
+       /* Том 11: Казино */
+        .casino-btn {
+            position: fixed;
+            right: 446px;
+            bottom: 20px;
+            z-index: 10;
+            background: #4a1d1d;
+            border-color: #ff5555;
+            color: #ff5555;
+            font-size: 0.78rem;
+            padding: 12px 24px;
+            white-space: nowrap;
+        }
+        .casino-tabs {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .casino-tab {
+            background: #222426;
+            border: 2px solid #4e5058;
+            color: #aaa;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 0.7rem;
+            padding: 8px 14px;
+            cursor: pointer;
+        }
+        .casino-tab.active {
+            background: #4a1d1d;
+            border-color: #ff5555;
+            color: #ff5555;
+        }
+        .casino-area {
+            background: #1a1c1e;
+            border: 3px solid #000;
+            padding: 25px 15px;
+            margin-top: 15px;
+            text-align: center;
+        }
+        .casino-display {
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 150px;
+        }
+
+        /* Монетка */
+        .coin {
+            width: 100px; height: 100px;
+            background: radial-gradient(circle, #ffd700 40%, #ffaa00 100%);
+            border: 4px solid #b8860b;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; color: #b8860b; font-weight: bold;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.5);
+            animation: coinFlip 0.6s linear infinite;
+            transform-style: preserve-3d;
+        }
+        @keyframes coinFlip {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+        .coin.heads { background: radial-gradient(circle, #ffd700 40%, #ffaa00 100%); }
+        .coin.tails { background: radial-gradient(circle, #d3d3d3 40%, #a9a9a9 100%); border-color: #808080; color: #808080; }
+
+        /* Кубик */
+        .dice {
+            width: 100px; height: 100px;
+            background: #fff;
+            border: 3px solid #000;
+            border-radius: 15px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            padding: 10px;
+            box-sizing: border-box;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.5);
+            animation: diceRoll 0.3s ease-in-out infinite;
+        }
+        @keyframes diceRoll {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(15deg); }
+            75% { transform: rotate(-15deg); }
+        }
+        .dice-dot {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            background: #000;
+            align-self: center; justify-self: center;
+            width: 18px; height: 18px;
+        }
+        .dice-dot.hidden { opacity: 0; }
+
+        /* Рулетка */
+        .roulette-wheel {
+            width: 150px; height: 150px;
+            border-radius: 50%;
+            border: 6px solid #b8860b;
+            background: conic-gradient(
+                #ff0000 0deg 10deg, #000 10deg 20deg, #ff0000 20deg 30deg, #000 30deg 40deg,
+                #ff0000 40deg 50deg, #000 50deg 60deg, #ff0000 60deg 70deg, #000 70deg 80deg,
+                #ff0000 80deg 90deg, #000 90deg 100deg, #ff0000 100deg 110deg, #000 110deg 120deg,
+                #ff0000 120deg 130deg, #000 130deg 140deg, #ff0000 140deg 150deg, #000 150deg 160deg,
+                #ff0000 160deg 170deg, #000 170deg 180deg, #ff0000 180deg 190deg, #000 190deg 200deg,
+                #ff0000 200deg 210deg, #000 210deg 220deg, #ff0000 220deg 230deg, #000 230deg 240deg,
+                #ff0000 240deg 250deg, #000 250deg 260deg, #ff0000 260deg 270deg, #000 270deg 280deg,
+                #ff0000 280deg 290deg, #000 290deg 300deg, #ff0000 300deg 310deg, #000 310deg 320deg,
+                #ff0000 320deg 330deg, #000 330deg 340deg, #ff0000 340deg 350deg, #000 350deg 360deg,
+                #00ff00 0deg 0deg
+            );
+            position: relative;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.5);
+            animation: rouletteSpin 0.8s linear infinite;
+        }
+        @keyframes rouletteSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .roulette-ball {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 12px; height: 12px;
+            background: #fff;
+            border-radius: 50%;
+            border: 2px solid #000;
+            transform: translate(-50%, -50%);
+            animation: ballSpin 1s linear infinite;
+        }
+        @keyframes ballSpin {
+            0% { transform: translate(-50%, -50%) rotate(0deg) translate(50px) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg) translate(50px) rotate(-360deg); }
+        }
+
+        /* Слоты */
+        .slot-machine {
+            display: flex;
+            gap: 10px;
+            background: #1a1c1e;
+            padding: 15px;
+            border: 4px solid #ffaa00;
+            border-radius: 10px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.5);
+        }
+        .slot-reel {
+            width: 80px; height: 100px;
+            background: #fff;
+            border: 3px solid #000;
+            border-radius: 5px;
+            overflow: hidden;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            font-size: 3rem;
+            /* Анимация отключена, мы делаем её через JS */
+        }
+        @keyframes reelSpin {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100px); }
+        }
+        .casino-result {
+            font-size: 0.9rem;
+            color: #ffff55;
+            text-shadow: 2px 2px 0 #000;
+            min-height: 1.4em;
+            margin-bottom: 15px;
+        }
+        .casino-bet-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .casino-bet-row input {
+            padding: 8px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 0.85rem;
+            background: #222;
+            border: 2px solid #4e5058;
+            color: #fff;
+            width: 140px;
+            text-align: center;
+        }
+        .casino-currency {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        .casino-cur-btn {
+            background: #222426;
+            border: 2px solid #4e5058;
+            color: #aaa;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 0.7rem;
+            padding: 6px 14px;
+            cursor: pointer;
+        }
+        .casino-cur-btn.active {
+            background: #4a3f1d;
+            border-color: #ffaa00;
+            color: #ffaa00;
+        }
+        .casino-choice {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .casino-choice-btn {
+            background: #3c3f45;
+            border: 3px solid #000;
+            color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 0.85rem;
+            padding: 12px 22px;
+            cursor: pointer;
+            text-shadow: 1px 1px 0 #000;
+        }
+        .casino-choice-btn:hover {
+            background: #4a4d54;
+        }
+        .casino-choice-btn.red { border-color: #ff5555; color: #ff5555; }
+        .casino-choice-btn.black { border-color: #aaa; color: #aaa; }
+        .casino-choice-btn.green { border-color: #55ff55; color: #55ff55; }
+        .casino-choice-btn.gold { border-color: #ffff55; color: #ffff55; }
+        .casino-spin-btn {
+            display: block;
+            margin: 20px auto 0;
+            padding: 14px 40px;
+            background: #4a1d4a;
+            border: 3px solid #ff55ff;
+            outline: 3px solid #000;
+            color: #ff55ff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            text-shadow: 2px 2px 0 #000;
+        }
+        .casino-spin-btn:hover { background: #6a2d6a; }
+        .casino-spin-btn.disabled {
+            background: #222426;
+            border-color: #4e5058;
+            color: #4e5058;
+            cursor: not-allowed;
+        }
+        /* Том 16: блокировка во время анимации */
+        .casino-locked .casino-tab,
+        .casino-locked .casino-cur-btn,
+        .casino-locked .casino-choice-btn,
+        .casino-locked .casino-bet-row input,
+        .casino-locked .casino-bet-row button {
+            pointer-events: none;
+            opacity: 0.5;
+            cursor: not-allowed;
+        }

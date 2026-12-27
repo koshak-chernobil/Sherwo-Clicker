@@ -1,0 +1,539 @@
+/* Sherwo Clicker — extracted from the original inline <style>. */
+
+            /* Убрали transition, чтобы модалки открывались мгновенно */
+        }
+        .modal-overlay.active {
+            opacity: 1; pointer-events: auto;
+        }
+
+        .modal-overlay.active { touch-action: auto; }
+		/* Том 12 fix: модалка уведомлений всегда выше */
+        #customModal { z-index: 270; }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+		/* Том 14: Зум картинок */
+        #imageViewerImg { 
+            transition: transform 0.05s linear; /* Быстрый отклик при таскании */
+            cursor: grab; 
+            transform-origin: center center;
+            user-select: none;
+            -webkit-user-drag: none;
+            will-change: transform;
+        }
+        /* Убираем старый класс, он больше не нужен */
+        #imageViewerImg.zoomed { transform: scale(2); cursor: zoom-out; }
+        .window-box {
+            background: rgba(44, 46, 51, 0.55);
+            -webkit-backdrop-filter: blur(22px) saturate(160%);
+            backdrop-filter: blur(22px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 22px;
+            outline: 4px solid rgba(0, 0, 0, 0.6);
+            width: 750px; max-width: 90%; padding: 25px; position: relative;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1);
+            max-height: 80vh; overflow-y: auto;
+        }
+        .close-btn {
+            position: absolute; top: 15px; right: 15px; background: #ff5555;
+            border: 2px solid #ff7777; outline: 2px solid #000; color: white;
+            font-family: 'Segoe UI', Arial, sans-serif'', sans-serif; font-size: 0.9rem;
+            width: 30px; height: 30px; cursor: pointer; line-height: 24px; text-shadow: 1px 1px 0px #000;
+        }
+        .close-btn:hover { background: #ff3333; }
+        .shop-title { color: #ffff55; font-size: 1.2rem; text-shadow: 2px 2px 0px #000; text-align: center; margin-bottom: 15px; }
+        
+		.cards-list {
+            display: flex; gap: 20px;
+            overflow-x: auto; overflow-y: hidden;
+            padding: 15px 5px;
+            cursor: grab;
+        }
+        .cards-list:active { cursor: grabbing; }
+        .cards-list::-webkit-scrollbar { height: 10px; background: #1e1f22; }
+        .cards-list::-webkit-scrollbar-thumb { background: #4e5058; border: 2px solid #1e1f22; }
+        .card {
+            background: rgba(60, 63, 69, 0.45);
+            -webkit-backdrop-filter: blur(10px) saturate(150%);
+            backdrop-filter: blur(10px) saturate(150%);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 16px;
+            overflow: hidden;
+            width: 190px; flex-shrink: 0;
+            display: flex; flex-direction: column;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+        }
+        .card-top { background: #70ff45; padding: 10px; text-align: center; border-bottom: 3px solid #000; }
+        .card-title { color: #000000; font-size: 0.75rem; font-weight: bold; }
+        .card-body { padding: 15px 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; flex-grow: 1; }
+        .card-icon { width: 54px; height: 54px; object-fit: contain; image-rendering: pixelated; }
+        .card-count { color: #000000; font-weight: bold; font-size: 0.75rem; }
+        .card-bottom { background: #1b521c; padding: 10px; text-align: center; border-top: 3px solid #000; cursor: pointer; }
+        .card-bottom:hover { background: #246626; }
+        .card-bottom.disabled { background: #222426; cursor: not-allowed; }
+        .card-price { font-size: 0.75rem; text-shadow: 1px 1px 0px #000; color: #ff5555; }
+        .card-bottom.affordable .card-price { color: #55ff55; }
+        .card-bottom.maxed { background: #ffaa00; }
+        .card-bottom.maxed .card-price { color: #000; font-weight: bold; }
+		/* Том 7: кнопка «МАКС» */
+        .card-max-bottom {
+            background: #1b3a1b;
+            border-top: 3px solid #000;
+            padding: 8px; text-align: center;
+            cursor: pointer; font-size: 0.7rem;
+        }
+        .card-max-bottom:hover { background: #246626; }
+        .card-max-bottom.disabled {
+            background: #222426;
+            cursor: not-allowed;
+        }
+        .card-max-bottom.disabled .card-max-text { color: #555; }
+        .card-max-bottom.affordable .card-max-text { color: #55ff55; }
+        .card-max-bottom.maxed { background: #ffaa00; }
+        .card-max-bottom.maxed .card-max-text { color: #000; font-weight: bold; }
+        .card-max-text { color: #ffffff; text-shadow: 1px 1px 0px #000; }
+        /* Том 2: активный буст в магазине */
+        .card-bottom.boost-active {
+            background: #ff8c00;
+            cursor: not-allowed;
+        }
+        .card-bottom.boost-active .card-price {
+            color: #000;
+            font-weight: bold;
+        }
+        
+        .tabs-header { display: flex; gap: 10px; margin-top: 15px; border-bottom: 3px solid #4e5058; padding-bottom: 10px; }
+        .tab-btn {
+            background: #222426; border: 2px solid #4e5058; color: #aaaaaa;
+            font-family: 'Segoe UI', Arial, sans-serif'', sans-serif; padding: 6px 12px; font-size: 0.75rem; cursor: pointer;
+        }
+        .tab-btn.active { background: #4a4d54; color: #ffff55; border-color: #ffff55; }
+        
+        .quests-scroller { max-height: 300px; overflow-y: auto; margin-top: 15px; display: flex; flex-direction: column; gap: 10px; }
+        .quests-scroller::-webkit-scrollbar { width: 8px; background: #1e1f22; }
+        .quests-scroller::-webkit-scrollbar-thumb { background: #4e5058; }
+        .quest-item {
+            background: rgba(60, 63, 69, 0.45);
+            -webkit-backdrop-filter: blur(10px) saturate(150%);
+            backdrop-filter: blur(10px) saturate(150%);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 14px;
+            padding: 12px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .quest-item.completed { border-color: #55ff55; background: #2c3f2c; }
+        .quest-info { display: flex; flex-direction: column; gap: 4px; }
+        .q-name { color: #fff; font-size: 0.8rem; text-shadow: 1px 1px 0px #000;}
+        .q-reward { color: #55ff55; font-size: 0.7rem; }
+        .q-progress { color: #ffff55; font-size: 0.7rem; }
+        .q-btn {
+            background: #1b521c; border: 2px solid #000; color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif'', sans-serif; font-size: 0.75rem;
+            padding: 6px 12px; cursor: pointer;
+        }
+        .q-btn.disabled { background: #222426; cursor: not-allowed; opacity: 0.6; }
+        .q-btn-star {
+            background: #4a4d54; border: 2px solid #000; color: #ffff55;
+            font-family: 'Segoe UI', Arial, sans-serif'', sans-serif; font-size: 0.75rem;
+            padding: 6px 8px; cursor: pointer; margin-right: 5px;
+        }
+        .q-btn-star:hover { background: #5c6069; }
+        .q-btn-star.active { background: #4a3f1d; border-color: #ffaa00; color: #ffaa00; }
+
+        .skill-tree { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 15px; }
+        .skill-node {
+            background: #3c3f45; border: 3px solid #000; width: 150px; padding: 10px;
+            display: flex; flex-direction: column; align-items: center; gap: 5px;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .skill-node:hover { background: #4a4d54; border-color: #ffff55; }
+        .skill-node.maxed { border-color: #ffaa00; background: #4a3f1d; }
+        .skill-icon { font-size: 1.5rem; }
+        .skill-name { color: #fff; font-size: 0.7rem; text-align: center; }
+        .skill-desc { color: #aaa; font-size: 0.6rem; text-align: center; font-style: italic; }
+        .skill-cost { color: #ff55ff; font-size: 0.65rem; }
+        .skill-level { color: #ffff55; font-size: 0.65rem; }
+        .skill-node.maxed .skill-cost { color: #ffaa00; font-weight: bold; }
+
+        .tree-container {
+            position: relative; width: 100%; height: 500px;
+            background: #1a1c1e; border: 3px solid #000;
+            overflow: hidden; margin-top: 15px; cursor: grab;
+            touch-action: none; /* Том 5: отключаем браузерный скролл/зум */
+        }
+        .tree-container:active { cursor: grabbing; }
+        .tree-inner {
+            position: absolute; top: 0; left: 0;
+            width: 3000px; height: 3000px;
+            /* Точка отсчета — центр сетки */
+            transform-origin: 1500px 1500px; 
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        .tree-node {
+            position: absolute; width: 130px;
+            background: #3c3f45; border: 3px solid #000;
+            padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+            cursor: pointer; transition: border-color 0.2s;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.4);
+        }
+        .tree-node:hover { border-color: #ffff55; }
+        .tree-node.maxed { border-color: #ffaa00; background: #4a3f1d; }
+        .tree-node.locked { border-color: #333; background: #1a1c1e; opacity: 0.7; cursor: not-allowed; }
+        .tree-icon { font-size: 1.3rem; }
+        .tree-name { color: #fff; font-size: 0.65rem; text-align: center; }
+        .tree-desc { color: #aaa; font-size: 0.55rem; text-align: center; font-style: italic; }
+        .tree-level { color: #ffff55; font-size: 0.6rem; }
+        .tree-cost { color: #55ffff; font-size: 0.6rem; }
+		/* Том 7: кнопки покупки в дереве улучшений */
+        .tree-buy-btn {
+            background: #1b521c; border: 2px solid #000;
+            color: #55ff55; font-size: 0.55rem;
+            padding: 3px 6px; margin-top: 4px;
+            cursor: pointer; text-align: center;
+            text-shadow: 1px 1px 0px #000;
+            width: 100%;
+        }
+        .tree-buy-btn:hover { background: #246626; }
+        .tree-max-btn {
+            background: #1b3a1b; border: 2px solid #000;
+            color: #55ff55; font-size: 0.55rem;
+            padding: 3px 6px; margin-top: 3px;
+            cursor: pointer; text-align: center;
+            text-shadow: 1px 1px 0px #000;
+            width: 100%;
+        }
+        .tree-max-btn:hover { background: #246626; }
+        .tree-line {
+            position: absolute; background: #4e5058; height: 3px;
+            transform-origin: 0 0; z-index: -1;
+        }
+        .tree-hint { color: #aaa; font-size: 0.65rem; text-align: center; margin-top: 8px; }
+
+        /* Том 5: кнопки зума дерева */
+        .tree-zoom-btns {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .tree-zoom-btn {
+            background: #4a4d54;
+            border: 2px solid #707480;
+            outline: 2px solid #000;
+            color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 1rem;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            text-shadow: 1px 1px 0 #000;
+            box-shadow: 0 4px 0 #1e1f22;
+        }
+        .tree-zoom-btn:hover { background: #5c6069; }
+        .tree-zoom-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #1e1f22; }
+
+        .achievements-list { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; max-height: 400px; overflow-y: auto; }
+        .achievements-list::-webkit-scrollbar { width: 8px; background: #1e1f22; }
+        .achievements-list::-webkit-scrollbar-thumb { background: #4e5058; }
+        .achievement-item {
+            background: rgba(60, 63, 69, 0.45);
+            -webkit-backdrop-filter: blur(10px) saturate(150%);
+            backdrop-filter: blur(10px) saturate(150%);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 14px;
+            padding: 10px;
+            display: flex; align-items: center; gap: 15px;
+        }
+        .achievement-item.locked { opacity: 0.5; }
+        .ach-icon { font-size: 2rem; }
+        .ach-info { display: flex; flex-direction: column; }
+        .ach-name { color: #ffff55; font-size: 0.8rem; }
+        .ach-desc { color: #aaaaaa; font-size: 0.65rem; }
+
+        /* Том 3: группы — чекбоксы друзей */
+        .group-friend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 8px;
+            margin-bottom: 4px;
+            background: #2c2e33;
+            border: 1px solid #4e5058;
+            cursor: pointer;
+        }
+        .group-friend-item:hover { background: #3c3f45; }
+        .group-friend-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .group-friend-item img {
+            width: 28px;
+            height: 28px;
+            border: 2px solid #000;
+            object-fit: cover;
+            image-rendering: pixelated;
+            border-radius: 50%;
+            background: #000;
+            flex-shrink: 0;
+        }
+        .group-friend-item .g-name {
+            color: #fff;
+            font-size: 0.8rem;
+            flex-grow: 1;
+        }
+        .group-avatar-option {
+            width: 32px;
+            height: 32px;
+            background: #2c2e33;
+            border: 2px solid #4e5058;
+            cursor: pointer;
+            font-size: 1.1rem;
+            text-align: center;
+            line-height: 28px;
+        }
+        .group-avatar-option.selected {
+            border-color: #55ff55;
+            background: #1b521c;
+        }
+        .group-badge {
+            background: #55ff55;
+            color: #000;
+            font-size: 0.55rem;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-left: 4px;
+        }
+
+        /* Том 5: старые achievement-toast / quest-toast удалены,
+           всё уведомления идут через .notif-stack / .notif-toast */
+
+        /* ============================================ */
+        /* ТОМ 5: УВЕДОМЛЕНИЯ (SWIPE TOASTS) */
+        /* ============================================ */
+        .notif-stack {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 500;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+            max-width: 360px;
+        }
+        .notif-toast {
+            background: rgba(35, 37, 41, 0.55);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 16px;
+            outline: 3px solid rgba(0,0,0,0.6);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08);
+            pointer-events: auto;
+            cursor: pointer;
+            min-width: 280px;
+            max-width: 360px;
+            position: relative;
+            transform: translateX(0);
+            opacity: 1;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+            user-select: none;
+            touch-action: pan-y;
+            will-change: transform, opacity;
+        }
+        .notif-toast:hover { border-color: #ffff55; }
+        .notif-toast.notif-friend { border-color: #55ffff; }
+        .notif-toast.notif-gift { border-color: #ffff55; }
+        .notif-toast.notif-system { border-color: #ffaa00; }
+        .notif-toast.notif-quest { border-color: #55ff55; }
+
+        .notif-toast.notif-hide-right {
+            transform: translateX(120%);
+            opacity: 0;
+        }
+        .notif-toast.notif-hide-left {
+            transform: translateX(-120%);
+            opacity: 0;
+        }
+        .notif-toast.notif-hide-up {
+            transform: translateY(-120%);
+            opacity: 0;
+        }
+
+        .notif-icon {
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+        .notif-body {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+        .notif-title {
+            color: #fff;
+            font-size: 0.85rem;
+            text-shadow: 1px 1px 0 #000;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .notif-toast.notif-friend .notif-title { color: #55ffff; }
+        .notif-toast.notif-gift .notif-title { color: #ffff55; }
+        .notif-toast.notif-system .notif-title { color: #ffaa00; }
+        .notif-toast.notif-quest .notif-title { color: #55ff55; }
+        .notif-text {
+            color: #aaa;
+            font-size: 0.7rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .notif-badge {
+            background: #ff5555;
+            color: #fff;
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+
+        @media (max-width: 955px) {
+            .notif-stack {
+                top: 70px;
+                right: 10px;
+                left: 10px;
+                max-width: none;
+                width: calc(100% - 20px); /* Том 2 fix: уведомления не врезаются в край */
+            }
+            .notif-toast {
+                min-width: 0;
+                max-width: none;
+                width: 100%;
+                box-sizing: border-box;
+                padding: 10px 12px;
+            }
+        }
+
+        .floating-text {
+            position: absolute; font-family: 'Segoe UI', Arial, sans-serif'', sans-serif; font-size: 1.4rem;
+            color: #55ff55; text-shadow: 2px 2px 0px #000000; pointer-events: none;
+            animation: floatUp 0.5s ease-out forwards; z-index: 15;
+        }
+        @keyframes floatUp {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -100px) scale(0.85); opacity: 0; }
+        }
+        .mc-particle {
+            position: absolute; width: 10px; height: 10px;
+            background-image: url('../../assets/images/particles.png');
+            background-size: cover;
+            image-rendering: pixelated;
+            pointer-events: none; z-index: 5;
+        }
+
+        .prestige-info { color: #fff; font-size: 0.8rem; text-align: center; margin: 15px 0; line-height: 1.6; }
+        .prestige-info .highlight { color: #ffff55; }
+        .prestige-rewards { background: #1a1c1e; border: 2px solid #4e5058; padding: 15px; margin: 15px 0; text-align: left; font-size: 0.75rem; }
+        .prestige-rewards h4 { color: #ffff55; margin: 0 0 10px 0; font-size: 0.8rem; }
+        .prestige-rewards ul { margin: 0; padding-left: 20px; color: #ccc; }
+        .prestige-rewards li { margin-bottom: 5px; }
+        .prestige-rewards .unlocked { color: #55ff55; }
+        .prestige-rewards .locked { color: #666; }
+        .prestige-btn-big {
+            display: block; margin: 20px auto; padding: 15px 40px;
+            background: #4a1d4a; border: 3px solid #ff55ff; outline: 3px solid #000;
+            color: #ff55ff; font-family: 'Segoe UI', Arial, sans-serif'', sans-serif; font-size: 1rem;
+            cursor: pointer; text-shadow: 2px 2px 0px #000;
+        }
+        .prestige-btn-big:hover { background: #6a2d6a; }
+        .prestige-btn-big.disabled { background: #222426; border-color: #4e5058; color: #4e5058; cursor: not-allowed; }
+
+        .mine-area {
+            position: relative; width: 100%; height: 400px;
+            background: #1a1c1e; border: 3px solid #000;
+            overflow: hidden; margin-top: 15px;
+        }
+        .mine-grid { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(5, 1fr); gap: 5px; padding: 5px; height: 100%; }
+        .mine-cell {
+            background: #3c3f45; border: 2px solid #000; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; transition: background 0.1s;
+        }
+        .mine-cell:hover { background: #4a4d54; }
+        .mine-cell.mushroom { background: #ffaa00; color: #000; }
+        .mine-cell.gold { background: #ffff55; color: #000; }
+        .mine-info { display: flex; justify-content: space-between; margin-top: 10px; color: #fff; font-size: 0.8rem; }
+        .mine-btn-big {
+            display: block; margin: 15px auto; padding: 12px 30px;
+            background: #4a1d1d; border: 3px solid #ff5555; outline: 3px solid #000;
+            color: #ff5555; font-family: 'Segoe UI', Arial, sans-serif'', sans-serif; font-size: 0.9rem;
+            cursor: pointer; text-shadow: 1px 1px 0px #000;
+        }
+        .mine-btn-big:hover { background: #6a2d2d; }
+        .mine-btn-big.disabled { background: #222426; border-color: #4e5058; color: #4e5058; cursor: not-allowed; }
+
+        .catch-area {
+            position: relative; width: 100%; height: 400px;
+            background: #1a1c1e; border: 3px solid #000;
+            overflow: hidden; margin-top: 15px;
+        }
+        .catch-mushroom {
+            position: absolute; font-size: 2rem; cursor: pointer;
+            user-select: none; transition: transform 0.1s;
+        }
+        .catch-mushroom:hover { transform: scale(1.2); }
+
+        .settings-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #4e5058; color: #fff; font-size: 0.8rem; }
+        .settings-row:last-child { border-bottom: none; }
+        .settings-row input[type="range"] { width: 200px; }
+        .settings-row input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; }
+        .settings-btn {
+            background: #4a1d1d; border: 2px solid #ff5555; color: #ff5555;
+            font-family: 'Segoe UI', Arial, sans-serif'', sans-serif; font-size: 0.7rem;
+            padding: 6px 12px; cursor: pointer;
+        }
+        .settings-btn:hover { background: #6a2d2d; }
+        .settings-btn.blue { background: #1d1d4a; border-color: #5555ff; color: #5555ff; }
+        .settings-btn.blue:hover { background: #2d2d6a; }
+        .settings-btn.green { background: #1d4a1d; border-color: #55ff55; color: #55ff55; }
+        .settings-btn.green:hover { background: #2d6a2d; }
+
+        .mode-btn {
+            background: #222426; border: 2px solid #4e5058; color: #888;
+            font-family: 'Segoe UI', Arial, sans-serif'', sans-serif; font-size: 0.65rem;
+            padding: 8px 6px; cursor: pointer; transition: all 0.2s;
+        }
+        .mode-btn:hover { background: #2c2e33; color: #fff; }
+        .mode-btn.active { background: #4a4d54; border-color: #ffff55; color: #ffff55; }
+        .mode-btn.active.hardcore { border-color: #ff5555; color: #ff5555; }
+        .mode-btn.active.dev { border-color: #ff55ff; color: #ff55ff; }
+
+        .bg-preview-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 15px; }
+        .bg-preview {
+            background: #1a1c1e; border: 3px solid #000; padding: 10px;
+            cursor: pointer; transition: border-color 0.2s;
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+        }
+        .bg-preview:hover { border-color: #ffff55; }
+        .bg-preview.selected { border-color: #55ff55; }
+        .bg-preview img { width: 100%; height: 100px; object-fit: cover; image-rendering: pixelated; border: 2px solid #000; }
+        .bg-preview .bg-name { color: #fff; font-size: 0.7rem; }
+        .bg-preview .bg-name .sub { color: #aaa; font-size: 0.6rem; }
+
+        .version-text {
+            text-align: center; color: #555; font-size: 0.6rem;
+            margin-top: 20px; cursor: pointer; user-select: none;
+        }
+        .version-text:hover { color: #888; }

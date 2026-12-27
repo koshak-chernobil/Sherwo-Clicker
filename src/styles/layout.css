@@ -1,0 +1,195 @@
+/* Sherwo Clicker — extracted from the original inline <style>. */
+
+		/* Том 6: тумблер автокликера */
+        .autoclick-toggle-box {
+            display: flex; align-items: center; justify-content: center;
+            gap: 15px; margin-top: 20px;
+            background: rgba(44, 46, 51, 0.45);
+            -webkit-backdrop-filter: blur(12px) saturate(150%);
+            backdrop-filter: blur(12px) saturate(150%);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 14px;
+            outline: 3px solid rgba(0,0,0,0.6); padding: 10px 20px;
+            cursor: pointer; transition: border-color 0.2s;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+        }
+        .autoclick-toggle-box:hover { border-color: #55ff55; }
+        .autoclick-toggle-box.locked {
+            background: #1a1c1e;
+            border-color: #33353b;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        .autoclick-toggle-box.locked:hover { border-color: #33353b; }
+        .autoclick-label {
+            color: #ffffff; font-size: 0.8rem;
+            text-shadow: 2px 2px 0px #000;
+        }
+        .autoclick-toggle-box.locked .autoclick-label { color: #666; }
+        .autoclick-switch {
+            width: 60px; height: 28px;
+            background: #1a1c1e; border: 3px solid #000;
+            position: relative; transition: background 0.2s;
+        }
+        .autoclick-toggle-box.locked .autoclick-switch {
+            background: #222426; border-color: #333;
+        }
+        .autoclick-toggle-box.active .autoclick-switch { background: #4a1d1d; }
+        .autoclick-toggle-box.active .autoclick-switch { background: #1d4a1d; }
+        .autoclick-knob {
+            position: absolute; top: 0; left: 0;
+            width: 22px; height: 22px;
+            background: #888; border: 2px solid #000;
+            transition: left 0.2s, background 0.2s;
+        }
+        .autoclick-toggle-box.active .autoclick-knob {
+            left: 32px; background: #55ff55;
+        }
+        .autoclick-toggle-box.locked .autoclick-knob {
+            background: #444; cursor: not-allowed;
+        }
+        
+        .bottom-left-btn { position: fixed; left: 20px; bottom: 20px; z-index: 10; }
+        .top-left-btn { position: fixed; left: 20px; top: 20px; z-index: 10; }
+		
+		.right-buttons {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 230px;
+        }
+        /* Том 2: кнопка разработчиков — слева от настроек */
+        .credits-btn {
+            position: fixed;
+            right: 270px;
+            bottom: 20px;
+            z-index: 10;
+            white-space: nowrap;
+        }
+
+        /* Том 2 fix: контейнер для трёх кнопок в верхнем правом углу */
+        .top-right-buttons {
+            position: fixed;
+            top: 20px;
+            right: 300px;
+            z-index: 10;
+            display: flex;
+            flex-direction: row;
+            align-items: center; /* Выравниваем по центру, чтобы не раздувались */
+            gap: 10px;
+            flex-wrap: wrap;
+            max-width: 420px;
+            justify-content: flex-end;
+        }
+        .top-right-buttons .menu-btn {
+            position: static;
+            height: 44px; /* Фиксируем высоту */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+		
+		/* Том 8: кнопка профиля — внутри контейнера */
+        .profile-btn {
+            background: #2c3e50;
+            border-color: #55ff55;
+            color: #55ff55;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .profile-btn-avatar {
+            width: 28px; height: 28px;
+            min-width: 28px; min-height: 28px;
+            flex-shrink: 0;
+            box-sizing: border-box;
+            border: 2px solid #000;
+            object-fit: cover;
+            image-rendering: pixelated;
+            display: none;
+            border-radius: 50% !important;
+        }
+        .profile-btn.has-avatar .profile-btn-avatar { display: block; }
+        /* ПУНКТ 8: Баджи */
+        .user-badge-icon {
+            width: 20px; height: 20px;
+            object-fit: contain;
+            image-rendering: pixelated;
+            vertical-align: middle;
+            margin-right: 5px;
+            display: inline-block;
+        }
+        .profile-btn.has-avatar .profile-btn-icon { display: none; }
+        .profile-btn-icon { font-size: 1rem; }
+        /* Том 2 fix: профиль — скролл как в магазине */
+        #profileModal { touch-action: pan-y !important; }
+        #profileModal .window-box {
+            max-height: 85vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            touch-action: pan-y;
+        }
+        @media (max-width: 955px) {
+            #profileModal .window-box {
+                max-height: calc(100dvh - 80px) !important;
+                overflow-y: auto !important;
+                -webkit-overflow-scrolling: touch !important;
+                touch-action: pan-y !important;
+                padding-bottom: 24px !important;
+            }
+        }
+
+        /* Том 8: аватар в профиле */
+        .profile-avatar-box {
+            width: 128px; height: 128px;
+            border: 3px solid #000; outline: 3px solid #4e5058;
+            background: #000; position: relative; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .profile-avatar {
+            width: 100%; height: 100%;
+            object-fit: cover; image-rendering: pixelated;
+            display: none;
+        }
+        .profile-avatar-box.has-avatar .profile-avatar { display: block; }
+        .profile-avatar-box.has-avatar .profile-avatar-empty { display: none; }
+        .profile-avatar-empty {
+            width: 100%; height: 100%;
+            background: #000;
+        }
+        .profile-stat-row {
+            display: flex; justify-content: space-between;
+            padding: 6px 0; color: #fff; font-size: 0.8rem;
+            border-bottom: 1px solid #333;
+        }
+        .profile-stat-row:last-child { border-bottom: none; }
+        .profile-stat-row span:last-child { color: #ffff55; }
+        
+        .menu-btn {
+            background: rgba(74, 77, 84, 0.45);
+            -webkit-backdrop-filter: blur(12px) saturate(150%);
+            backdrop-filter: blur(12px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            outline: 2px solid rgba(0, 0, 0, 0.6);
+            color: #ffffff; font-family: 'Segoe UI', Arial, sans-serif; font-size: 0.9rem;
+            padding: 12px 24px; cursor: pointer; text-shadow: 2px 2px 0px #000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+        .menu-btn:hover { background: rgba(92, 96, 105, 0.55); }
+        .menu-btn:active { transform: translateY(1px); box-shadow: 0 2px 6px rgba(0,0,0,0.4); }
+        .menu-btn.locked { background: rgba(34, 36, 38, 0.6); border-color: rgba(255,255,255,0.05); color: #555; cursor: not-allowed; }
+        
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.75); /* Чуть темнее, без размытия */
+            z-index: 100;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none;

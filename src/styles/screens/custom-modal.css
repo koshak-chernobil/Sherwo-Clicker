@@ -1,0 +1,157 @@
+/* Sherwo Clicker — extracted from the original inline <style>. */
+
+		/* Том 12: своя модалка */
+        .custom-modal-box {
+            width: 450px;
+            max-width: 90%;
+            text-align: center;
+            padding: 30px 25px 25px 25px;
+        }
+        .custom-modal-title {
+            color: #ffff55;
+            font-size: 1.1rem;
+            text-shadow: 2px 2px 0px #000;
+            margin-bottom: 15px;
+        }
+        .custom-modal-text {
+            color: #ffffff;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            white-space: pre-line;
+        }
+        .custom-modal-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .custom-modal-btn {
+            background: #4a4d54; border: 3px solid #707480; outline: 2px solid #000;
+            border-radius: 10px;
+            color: #ffffff; font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 0.8rem; padding: 10px 24px; cursor: pointer;
+            text-shadow: 2px 2px 0px #000;
+            box-shadow: 0 5px 0 #1e1f22;
+            transition: transform 0.05s;
+        }
+        .custom-modal-btn:hover { background: #5c6069; }
+        .custom-modal-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #1e1f22; }
+        .custom-modal-btn.green { background: #1b521c; border-color: #55ff55; color: #55ff55; }
+        .custom-modal-btn.green:hover { background: #246626; }
+        .custom-modal-btn.red { background: #4a1d1d; border-color: #ff5555; color: #ff5555; }
+        .custom-modal-btn.red:hover { background: #6a2d2d; }
+
+        .dev-badge {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            background: rgba(74, 29, 29, 0.45);
+            -webkit-backdrop-filter: blur(14px) saturate(150%);
+            backdrop-filter: blur(14px) saturate(150%);
+            border: 1px solid rgba(255, 85, 85, 0.3);
+            outline: 3px solid rgba(0, 0, 0, 0.6);
+            border-radius: 14px;
+            padding: 8px 20px; color: #ff5555; font-size: 0.75rem;
+            text-shadow: 1px 1px 0px #000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            z-index: 300; display: none;
+        }
+        .dev-badge.active { display: block; }
+
+        .music-controls { display: flex; gap: 10px; margin-top: 10px; align-items: center; flex-wrap: wrap; }
+        .music-controls button { font-size: 0.65rem; padding: 5px 10px; }
+        .music-track-name { color: #aaa; font-size: 0.65rem; margin-top: 5px; text-align: center; }
+		
+		/* Том 21: Фокусы Типичного */
+        .focus-area {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            background: #1a1c1e;
+            border: 3px solid #000;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+        .focus-player {
+            position: absolute;
+            bottom: 10px;
+            width: 60px;
+            height: 60px;
+            transition: left 0.05s linear;
+            z-index: 2;
+        }
+        .focus-player img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            image-rendering: pixelated;
+            pointer-events: none;
+        }
+        .focus-cart {
+            position: absolute;
+            font-size: 2.2rem;
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+            text-shadow: 2px 2px 0 #000;
+        }
+        .focus-mushroom {
+            position: absolute;
+            font-size: 2rem;
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+            text-shadow: 2px 2px 0 #000;
+        }
+        .focus-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        /* Том 8: подсказка про свайпы */
+        .focus-swipe-hint {
+            text-align: center;
+            color: #888;
+            font-size: 0.7rem;
+            margin-top: 8px;
+            font-style: italic;
+        }
+        .focus-controls .menu-btn {
+            font-size: 0.8rem;
+            padding: 10px 20px;
+        }
+        .focus-reward-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #3c3f45;
+            border: 2px solid #000;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        .focus-reward-item .reward-name {
+            color: #fff;
+            font-size: 0.8rem;
+        }
+        .focus-reward-item .reward-cost {
+            color: #ffff55;
+            font-size: 0.75rem;
+        }
+        .focus-reward-item .reward-btn {
+            background: #1b521c;
+            border: 2px solid #000;
+            color: #55ff55;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 0.7rem;
+            padding: 5px 12px;
+            cursor: pointer;
+        }
+        .focus-reward-item .reward-btn:hover {
+            background: #246626;
+        }
+        .focus-reward-item .reward-btn.disabled {
+            background: #222426;
+            color: #555;
+            cursor: not-allowed;
+        }

@@ -1,0 +1,164 @@
+/* Sherwo Clicker — extracted from the original inline <style>. */
+
+        /* Том 3: Второе измерение */
+        .dim2-btn {
+            background: #1d2d4a;
+            border-color: #55ffff;
+            color: #55ffff;
+        }
+        .dim2-fullscreen {
+            width: 100% !important;
+            height: 100vh !important;
+            max-width: 100% !important;
+            max-height: 100vh !important;
+            padding: 20px !important;
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            overflow-y: auto;
+        }
+        .dim2-area {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 420px;
+            margin: 15px auto;
+            background: rgba(10, 14, 20, 0.6);
+            border: 3px solid #000;
+            overflow: hidden;
+            background-image:
+                radial-gradient(circle at 50% 50%, rgba(85, 255, 255, 0.08) 0%, transparent 70%);
+        }
+        .dim2-big-mushroom {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+            image-rendering: pixelated;
+            z-index: 3;
+            filter: drop-shadow(0 0 20px rgba(85, 255, 255, 0.3));
+            transition: transform 0.08s;
+        }
+        .dim2-big-mushroom.pulse {
+            transform: translate(-50%, -50%) scale(1.08);
+        }
+        .dim2-slot {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            z-index: 2;
+            transition: transform 0.08s;
+        }
+        .dim2-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            image-rendering: pixelated;
+            pointer-events: none;
+        }
+        .dim2-slot.empty {
+            opacity: 0.15;
+            filter: grayscale(1);
+        }
+        .dim2-slot.punch {
+            transform: scale(1.2);
+        }
+        .dim2-slot.slot-1 { top: 12%; left: 50%; margin-left: -30px; }
+        .dim2-slot.slot-2 { top: 32%; left: 6%; }
+        .dim2-slot.slot-3 { top: 52%; left: 6%; }
+        .dim2-slot.slot-4 { top: 72%; left: 50%; margin-left: -30px; }
+        .dim2-slot.slot-5 { top: 52%; right: 6%; }
+        .dim2-slot.slot-6 { top: 32%; right: 6%; }
+        /* Ножки маленьких грибов смотрят на большой гриб */
+        .dim2-slot.slot-1 img { transform: rotate(0deg); }
+        .dim2-slot.slot-2 img { transform: rotate(-90deg); }
+        .dim2-slot.slot-3 img { transform: rotate(-90deg); }
+        .dim2-slot.slot-4 img { transform: rotate(180deg); }
+        .dim2-slot.slot-5 img { transform: rotate(90deg); }
+        .dim2-slot.slot-6 img { transform: rotate(90deg); }
+        .dim2-info {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 10px;
+            color: #fff;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            background: rgba(26, 28, 30, 0.9);
+            border: 2px solid #4e5058;
+            padding: 10px 15px;
+        }
+        .dim2-info span { color: #55ffff; }
+
+        .dim2-btn-buy {
+            display: block;
+            margin: 15px auto;
+            padding: 12px 30px;
+            background: #1d2d4a;
+            border: 3px solid #55ffff;
+            outline: 3px solid #000;
+            color: #55ffff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-shadow: 1px 1px 0 #000;
+        }
+        .dim2-btn-buy:hover { background: #2d4a6a; }
+        .dim2-btn-buy.disabled {
+            background: #222426;
+            border-color: #4e5058;
+            color: #4e5058;
+            cursor: not-allowed;
+        }
+
+        .dim2-upgrades {
+            max-width: 600px;
+            margin: 20px auto 0;
+        }
+        .dim2-upgrade {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(26, 28, 30, 0.9);
+            border: 2px solid #4e5058;
+            padding: 12px 15px;
+            margin-top: 10px;
+            gap: 10px;
+        }
+        .dim2-upgrade-info { flex-grow: 1; display: flex; flex-direction: column; gap: 3px; }
+        .dim2-upgrade-name { color: #fff; font-size: 0.8rem; }
+        .dim2-upgrade-desc { color: #aaa; font-size: 0.65rem; }
+        .dim2-upgrade-level { color: #ffff55; font-size: 0.7rem; }
+        .dim2-upgrade-btn {
+            background: #1b521c;
+            border: 2px solid #000;
+            color: #55ff55;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 0.7rem;
+            padding: 8px 14px;
+            cursor: pointer;
+            text-shadow: 1px 1px 0 #000;
+            white-space: nowrap;
+        }
+        .dim2-upgrade-btn:hover { background: #246626; }
+        .dim2-upgrade-btn.disabled {
+            background: #222426;
+            color: #555;
+            cursor: not-allowed;
+        }
+        .dim2-upgrade-btn.maxed {
+            background: #ffaa00;
+            color: #000;
+            font-weight: bold;
+            cursor: default;
+        }
+        .dim2-title {
+            text-align: center;
+            color: #55ffff;
+            font-size: 1.3rem;
+            text-shadow: 2px 2px 0 #000;
+            margin-bottom: 10px;
+        }

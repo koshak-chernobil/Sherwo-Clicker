@@ -1,0 +1,200 @@
+/* Sherwo Clicker — extracted from the original inline <style>. */
+
+        /* ============================================ */
+        /* ТОМ 1: ДРУЗЬЯ */
+        /* ============================================ */
+        .friends-btn {
+            background: #2c3e50;
+            border-color: #55ffff;
+            color: #55ffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .friends-btn .badge {
+            background: #ff5555;
+            color: #fff;
+            font-size: 0.65rem;
+            padding: 1px 6px;
+            border-radius: 10px;
+            display: none;
+        }
+        .friends-btn.has-badge .badge { display: inline-block; }
+
+        .friends-tabs {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+            border-bottom: 3px solid #4e5058;
+            padding-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .friends-tab {
+            background: #222426;
+            border: 2px solid #4e5058;
+            color: #aaaaaa;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 0.75rem;
+            padding: 6px 14px;
+            cursor: pointer;
+        }
+        .friends-tab.active {
+            background: #4a4d54;
+            color: #55ffff;
+            border-color: #55ffff;
+        }
+        .friends-tab .badge {
+            background: #ff5555;
+            color: #fff;
+            font-size: 0.6rem;
+            padding: 1px 5px;
+            border-radius: 8px;
+            margin-left: 5px;
+        }
+
+        .friends-search {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        .friends-search input {
+            flex: 1;
+            padding: 10px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 0.8rem;
+            background: #222;
+            border: 2px solid #4e5058;
+            color: #fff;
+        }
+        .friends-search input:focus {
+            outline: none;
+            border-color: #55ffff;
+        }
+
+        .friends-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        .friends-list::-webkit-scrollbar { width: 8px; background: #1e1f22; }
+        .friends-list::-webkit-scrollbar-thumb { background: #4e5058; }
+
+        .friend-card {
+            background: #3c3f45;
+            border: 2px solid #000;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .friend-avatar {
+            width: 48px;
+            height: 48px;
+            border: 2px solid #000;
+            object-fit: cover;
+            image-rendering: pixelated;
+            background: #000;
+            flex-shrink: 0;
+            border-radius: 4px;
+        }
+        .friend-info {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+        .friend-name {
+            color: #fff;
+            font-size: 0.85rem;
+            text-shadow: 1px 1px 0 #000;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .friend-status {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #555;
+            flex-shrink: 0;
+            border: 1px solid #000;
+        }
+        .friend-status.online { background: #55ff55; box-shadow: 0 0 6px #55ff55; }
+        .friend-status.offline { background: #555; }
+        .friend-meta {
+            color: #aaa;
+            font-size: 0.65rem;
+        }
+        .friend-actions {
+            display: flex;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+        .friend-btn-sm {
+            background: #4a4d54;
+            border: 2px solid #000;
+            color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 0.65rem;
+            padding: 5px 10px;
+            cursor: pointer;
+            text-shadow: 1px 1px 0 #000;
+        }
+        .friend-btn-sm:hover { background: #5c6069; }
+        .friend-btn-sm.green { background: #1b521c; color: #55ff55; }
+        .friend-btn-sm.green:hover { background: #246626; }
+        .friend-btn-sm.red { background: #4a1d1d; color: #ff5555; }
+        .friend-btn-sm.red:hover { background: #6a2d2d; }
+        .friend-btn-sm.blue { background: #1d1d4a; color: #5555ff; }
+        .friend-btn-sm.blue:hover { background: #2d2d6a; }
+
+        .friends-empty {
+            text-align: center;
+            color: #888;
+            font-size: 0.8rem;
+            padding: 30px 10px;
+            font-style: italic;
+        }
+
+        .gift-row {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            margin-top: 8px;
+        }
+        .gift-row input {
+            flex: 1;
+            padding: 6px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 0.75rem;
+            background: #222;
+            border: 2px solid #4e5058;
+            color: #fff;
+        }
+        .gift-row select {
+            padding: 6px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 0.75rem;
+            background: #222;
+            border: 2px solid #4e5058;
+            color: #fff;
+        }
+
+        .friend-profile-header {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            padding: 15px;
+            background: #1a1c1e;
+            border: 2px solid #4e5058;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 955px) {
+            .friends-btn { display: none !important; }
+        }

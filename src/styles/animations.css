@@ -1,0 +1,148 @@
+/* Sherwo Clicker — extracted from the original inline <style>. */
+
+        /* Том 5 fix: принудительное включение мобильной версии */
+        body.force-mobile .mobile-nav { display: flex !important; }
+        body.force-mobile { padding-bottom: 64px; }
+        body.force-mobile .top-left-btn,
+        body.force-mobile .admin-btn,
+        body.force-mobile .bottom-left-btn,
+        body.force-mobile .right-buttons,
+        body.force-mobile .credits-btn,
+        body.force-mobile .casino-btn,
+        body.force-mobile .top-right-buttons { display: none !important; }
+        @media (max-width: 955px) and (orientation: landscape) and (max-height: 500px) {
+            .rotate-overlay { display: flex; }
+        }
+        /* Том 2: уважаем системные настройки — отключаем «жидкие» анимации */
+        @media (prefers-reduced-motion: reduce) {
+            .mobile-nav-btn,
+            .mobile-nav-btn.active::after {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+        /* Том 2: Глобальное скругление для всех кнопок и маленьких элементов */
+        button, 
+        .close-btn, 
+        .settings-btn, 
+        .custom-modal-btn, 
+        .friend-btn-sm, 
+        .q-btn, 
+        .q-btn-star,
+        .casino-tab,
+        .casino-choice-btn,
+        .casino-cur-btn,
+        .casino-spin-btn,
+        .tree-zoom-btn,
+        .mode-btn {
+            border-radius: 10px !important;
+        }
+
+        /* Мелкие кнопки действий (крестики, иконки в друзьях) */
+        .close-btn {
+            border-radius: 8px !important;
+        }
+
+        /* Круглые аватарки и иконки не должны скругляться */
+        .friend-avatar {
+            border-radius: 4px !important;
+        }
+        /* Том 2 fix: Аватарки в профиле и нижней панели — круглые */
+        .profile-avatar,
+        .mobile-nav-avatar {
+            border-radius: 50% !important;
+        }
+        .group-avatar-option,
+        .profile-avatar-box,
+        .profile-avatar-empty {
+            border-radius: 8px !important;
+        }
+		/* Подсказка для индикатора сохранения */
+        #saveStatusDot:hover ~ #saveStatusTooltip,
+        #saveStatusDot:hover + #saveStatusTooltip {
+            opacity: 1 !important;
+        }
+        /* Альтернативный способ через JS (для мобилок) */
+        #saveStatusTooltip.show {
+            opacity: 1 !important;
+        }
+
+        /* ============================================ */
+        /* АНИМАЦИИ ДЛЯ МИНИ-ИГР */
+        /* ============================================ */
+
+        /* 1. Шахта: пульсация грибов */
+        @keyframes minePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        .mine-cell.mushroom, .mine-cell.gold {
+            animation: minePulse 1s ease-in-out infinite;
+        }
+
+        /* Взрыв при клике в шахте */
+        @keyframes minePop {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.8; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+        .mine-pop {
+            position: absolute;
+            pointer-events: none;
+            font-size: 2rem;
+            animation: minePop 0.4s ease-out forwards;
+            z-index: 100;
+        }
+
+        /* 2. Ловля грибов: плавное появление */
+        @keyframes catchAppear {
+            0% { transform: scale(0); opacity: 0; }
+            60% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .catch-mushroom {
+            animation: catchAppear 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* 3. Фокусы: тряска при столкновении */
+        @keyframes focusShake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        .focus-shake {
+            animation: focusShake 0.4s ease-in-out;
+        }
+
+        /* Искры при бонусе в Фокусах */
+        @keyframes focusSpark {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(2.5) translateY(-30px); opacity: 0; }
+        }
+        .focus-spark {
+            position: absolute;
+            pointer-events: none;
+            font-size: 1.5rem;
+            animation: focusSpark 0.6s ease-out forwards;
+            z-index: 100;
+        }
+
+        /* 4. Казино: тряска экрана при выигрыше */
+        @keyframes casinoWin {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(-3px, -3px); }
+            50% { transform: translate(3px, 3px); }
+            75% { transform: translate(-3px, 3px); }
+        }
+        .casino-win-shake {
+            animation: casinoWin 0.4s ease-in-out;
+        }
+
+        /* Вспышка при выигрыше в казино */
+        @keyframes casinoFlash {
+            0% { box-shadow: 0 0 0 0 rgba(85, 255, 85, 0.7); }
+            100% { box-shadow: 0 0 0 30px rgba(85, 255, 85, 0); }
+        }
+        .casino-win-flash {
+            animation: casinoFlash 0.8s ease-out;
+        }
