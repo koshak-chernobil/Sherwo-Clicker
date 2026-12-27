@@ -56,16 +56,7 @@ src/ui              — интерфейс, модалки, HUD, уведомл�
 src/platform        — Firebase, фоны, звук, PWA, Discord RPC
 src/styles          — CSS
 assets/images       — графика и баджи
-docs                — архитектура, правила Firebase, безопасность
 ```
-
-Подробности — в [`docs/architecture.md`](docs/architecture.md).
-
-## 🔐 Firebase
-
-Игра использует Realtime Database. Правила лежат в
-[`docs/firebase-rules.json`](docs/firebase-rules.json), инструкция по установке и
-список закрытых уязвимостей — в [`docs/security.md`](docs/security.md).
 
 ## 📄 Лицензия
 
