@@ -6,7 +6,7 @@
 
 ## 🎮 Играть
 
-👉 **[Открыть игру](https://sherwoclicker.srula.online/)**
+👉 **[Открыть игру](https://koshak-chernobil.github.io/Sherwo-Clicker/)**
 
 ## ✨ Возможности
 
